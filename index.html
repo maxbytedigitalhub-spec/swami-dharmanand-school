@@ -86,10 +86,10 @@ nav{display:flex;gap:2px}.tp{display:block;padding:12px 8px;background:none;bord
 <div class="of"><b>Official CBSE pages</b><a href="https://www.cbse.gov.in/" target="_blank" rel="noopener">Date sheets and circulars</a><a href="https://cbseacademic.nic.in/" target="_blank" rel="noopener">Syllabus and sample papers</a><a href="https://results.cbse.nic.in/" target="_blank" rel="noopener">Results</a></div></div></section>
 
 <style>
-.eq{position:relative;background:var(--d);color:#fff;isolation:isolate}.eq>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.eq:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#4f0b20f5 20%,#4f0b20b0)}.eq .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}.eq .lead{color:#ffe9ee}form{background:#fff;color:var(--ink);padding:clamp(22px,3vw,40px);display:grid;gap:6px}label{font-weight:600}input,select{width:100%;min-height:52px;padding:10px 14px;margin-bottom:12px;border:1.5px solid #a98791;border-radius:0;background:#fff;color:var(--ink);font:400 18px Mukta}@media(max-width:860px){.eq .w{grid-template-columns:minmax(0,1fr)}}
+.eq{position:relative;background:var(--d);color:#fff;isolation:isolate}.eq>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.eq:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#4f0b20f5 20%,#4f0b20b0)}.eq .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}.eq .lead{color:#ffe9ee}#fe{color:#a3123a;font-weight:600}#fe:empty{display:none}#f h3{font-size:32px;color:var(--m);outline:0}#fb:disabled{opacity:.7;cursor:wait}form{background:#fff;color:var(--ink);padding:clamp(22px,3vw,40px);display:grid;gap:6px}label{font-weight:600}input,select{width:100%;min-height:52px;padding:10px 14px;margin-bottom:12px;border:1.5px solid #a98791;border-radius:0;background:#fff;color:var(--ink);font:400 18px Mukta}@media(max-width:860px){.eq .w{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="b eq" id="enquiry"><img src="https://images.unsplash.com/photo-1709290749293-c6152a187b14?w=1700&q=70&auto=format" alt="" loading="lazy"><div class="w"><div><h2>Send an admission enquiry</h2><p class="lead">Fill this in and WhatsApp opens with your message ready. You can read it before you send it.</p></div>
-<form id="f"><label for="pn1">Your name</label><input id="pn1" required autocomplete="name"><label for="cl">Class for admission</label><select id="cl"></select><label for="ar">Your area (optional)</label><input id="ar" autocomplete="off"><button class="btn m">Open in WhatsApp</button></form></div></section>
+<section class="b eq" id="enquiry"><img src="https://images.unsplash.com/photo-1709290749293-c6152a187b14?w=1700&q=70&auto=format" alt="" loading="lazy"><div class="w"><div><h2>Send an admission enquiry</h2><p class="lead">Fill in your details and the school office can call you back about admission.</p></div>
+<form id="f"><label for="pn1">Your name</label><input id="pn1" required maxlength="80" autocomplete="name"><label for="ph1">Phone number</label><input id="ph1" type="tel" inputmode="tel" required maxlength="16" autocomplete="tel" placeholder="10-digit mobile number" aria-describedby="fe"><label for="cl">Class for admission</label><select id="cl"></select><label for="ar">Your area (optional)</label><input id="ar" maxlength="80" autocomplete="off"><button class="btn m" id="fb">Send enquiry</button><p id="fe" role="alert"></p></form></div></section>
 
 <style>
 .fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px 72px}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none;position:relative;padding:20px 48px 20px 0;font:400 23px/1.3 var(--h)}summary::-webkit-details-marker{display:none}summary:after{content:"";position:absolute;right:10px;top:27px;width:11px;height:11px;border:solid var(--m);border-width:0 3px 3px 0;rotate:45deg}details[open] summary:after{rotate:225deg;top:32px}details p{padding-bottom:22px;color:var(--soft)}@media(max-width:860px){.fq{grid-template-columns:minmax(0,1fr)}}
@@ -221,8 +221,17 @@ if(!seen&&!location.hash)setTimeout(()=>{d.showModal();try{sessionStorage.setIte
 
 $('qs').innerHTML=[['Which classes does the school have?','Pre-Nursery to Class 12, for boys and girls.'],['Is the school affiliated to CBSE?','Yes. The affiliation number is 530540 and the school number is 40527.'],['What is the medium of teaching?','English. Hindi is taught as a language.'],['Is there a school bus?','Yes, with GPS tracking. Call the office to check whether a bus comes to your area.'],['What are the fees?','Fees depend on the class. The office will tell you the current amount on the phone or when you visit.'],['When does the session start?','In April. It runs until March.']].map(([a,b],i)=>`<details${i?'':' open'}><summary>${a}</summary><p>${b}</p></details>`).join('');
 
-// Enquiry goes out through WhatsApp, nothing is stored
+// Enquiry is saved in the Google Sheet through this Google Form
+const GF="https://docs.google.com/forms/d/e/1FAIpQLScI5CV4tVjSIexbHktXBpQzs12a6beOY5l3nyYcEnGHifgxlQ/formResponse";
 $('cl').innerHTML=['Pre-Nursery','Nursery','KG',...Array.from({length:12},(_,i)=>'Class '+(i+1))].map(x=>`<option>${x}</option>`).join('');
-$('f').onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();window.open('https://wa.me/919643152009?text='+encodeURIComponent('Hello, my name is '+v('pn1')+'. I want to ask about admission in '+v('cl')+'.'+(v('ar')?' I live in '+v('ar')+'.':'')),'_blank','noopener')};
+$('ph1').oninput=()=>{$('fe').textContent=''};
+$('f').onsubmit=async e=>{e.preventDefault();const v=i=>$(i).value.trim(),F=$('f'),B=$('fb'),ph=v('ph1').replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'');
+if(!v('pn1')){$('fe').textContent='Enter your name.';$('pn1').focus();return}
+if(!/^[6-9]\d{9}$/.test(ph)){$('fe').textContent='Enter a 10-digit mobile number.';$('ph1').focus();return}
+B.disabled=true;B.textContent='Sending';$('fe').textContent='';
+const n=v('pn1'),c=v('cl'),a=v('ar');
+try{await fetch(GF,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.80289727':n,'entry.1641175235':ph,'entry.93958027':c,'entry.848512084':a})});
+F.innerHTML='<h3 tabindex="-1" id="fd">Enquiry sent</h3><p>Thank you. The school office can now call you back. To talk now, call <a href="tel:+917834940009">+91 78349 40009</a>.</p>';$('fd').focus()}
+catch{B.disabled=false;B.textContent='Send enquiry';$('fe').innerHTML='Your enquiry was not sent. Check your internet and try again, or call <a href="tel:+917834940009">+91 78349 40009</a>.'}};
 }
 </script></body></html>
